@@ -135,6 +135,13 @@
     CS:"A precise, steady professional. You're systematic, patient and committed to doing things properly. Your challenge is pace — sometimes good and done beats perfect and pending."
   };
 
+  var SELL_TO = {
+    D:{tag:"Wants results, fast", tips:["Get to the point in the first minute","Lead with outcomes and the bottom line","Offer options and let them decide","Be confident — match their pace, don't ramble"]},
+    I:{tag:"Wants to feel excited", tips:["Bring energy, stories and social proof","Sell the vision and how it will feel","Keep detail light; keep it conversational","Close while enthusiasm is high"]},
+    S:{tag:"Wants trust and security", tips:["Slow down — never rush or pressure","Explain the process step by step","Reassure with support and guarantees","Follow up gently and consistently"]},
+    C:{tag:"Wants proof and accuracy", tips:["Bring specifics, data and comparisons","Answer questions precisely — no hype","Give them time and material to review","Put everything in writing"]}
+  };
+
   var ORDER = ["D", "I", "S", "C"];
   var LETTERS = ["A", "B", "C", "D"];
   var answers = new Array(QUESTIONS.length).fill(null);
