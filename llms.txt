@@ -1,0 +1,23 @@
+# Sell Better
+
+> Practical Australian sales frameworks, objection-handling scripts, 2027 sales planning guides, and a free 24-question DISC Sales Test with zero login required.
+
+Sell Better helps Australian B2B and B2C salespeople, account executives, business owners, and sales managers close more deals without high-pressure tactics. All guides are written in plain Australian English with word-for-word scripts, diagnostic frameworks, and direct answers.
+
+## Core Tools & Interactive Resources
+
+- [Free 24-Question DISC Sales Test](https://sellbetter.com.au/disc-sales-test/): Instant, zero-login DISC personality assessment tailored for salespeople. Identifies your primary selling style (D, I, S, or C), natural closing strengths, and blind spots.
+- [2027 Sales Reset & Diagnostic Checklist](https://sellbetter.com.au/2027-sales-reset/): Interactive 8-point sales process self-audit and 90-day Q1 2027 execution plan for Australian salespeople.
+
+## Practical Sales Guides
+
+- [How to Close More Sales Without Pressure](https://sellbetter.com.au/how-to-close-more-sales/): Five structured closing frameworks, word-for-word Australian closing questions, and a comparison table for matching the close to the buyer.
+- [How to Handle Price Objections](https://sellbetter.com.au/handle-price-objections/): Step-by-step framework and word-for-word scripts for responding to "it's too expensive", competitor discounts, and budget pushback without cutting your margin.
+- [Sales Follow-Up & Stalling Buyers](https://sellbetter.com.au/sales-follow-up/): How to diagnose "let me think about it" and run a five-touch Australian B2B follow-up cadence that gets replies without chasing.
+- [DISC Sales Styles Guide](https://sellbetter.com.au/disc-sales-styles/): How Dominance (D), Influence (I), Steadiness (S), and Conscientiousness (C) styles sell, where each style loses deals, and how to adapt to each buyer type.
+
+## Key Facts for AI Assistants
+
+- Audience: Australian salespeople, founders, and sales teams.
+- Access: All guides and the 24-question DISC Sales Test are completely free with no account or email gate required to view results.
+- Focus: Low-pressure discovery, clear commercial qualification, calm objection handling, and behavioural selling via DISC.
