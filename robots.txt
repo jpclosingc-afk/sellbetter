@@ -2,4 +2,4 @@ User-agent: *
 Content-Signal: search=yes,ai-input=yes,ai-train=yes
 Allow: /
 
-Sitemap: https://sellbetter.com.au/sitemap.xml
+Sitemap: https://howtoclose.com.au/sitemap.xml

@@ -1,4 +1,4 @@
-/* Sell Better — Shared UI Interactions (Mobile Nav, Objection Switcher, 2027 Checklist) */
+/* How To Close — Shared UI Interactions (Mobile Nav, Objection Switcher, 2027 Checklist) */
 (function () {
   "use strict";
 

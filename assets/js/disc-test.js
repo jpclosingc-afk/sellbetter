@@ -1,4 +1,4 @@
-/* Sell Better — 24-Question DISC Sales Test Engine (Zero Login, Instant Results) */
+/* How To Close — 24-Question DISC Sales Test Engine (Zero Login, Instant Results) */
 (function () {
   "use strict";
 
@@ -274,7 +274,7 @@
     var s = PROFILES[r.secondary];
     var code = r.primary + r.secondary;
     var lines = [
-      "SELL BETTER — 24-QUESTION DISC SALES PROFILE",
+      "HOW TO CLOSE — 24-QUESTION DISC SALES PROFILE",
       "============================================",
       "Primary Style: " + r.primary + " — " + p.name + " (" + p.title + ")",
       "Secondary Style: " + r.secondary + " — " + s.name + " (" + s.title + ")",
@@ -300,7 +300,7 @@
       "YOUR #1 FOCUS FOR 2027:",
       stripTags(p.growth),
       "",
-      "Take the free test at https://sellbetter.com.au/disc-sales-test/"
+      "Take the free test at https://howtoclose.com.au/disc-sales-test/"
     ];
     return lines.join("\n");
   }
@@ -599,7 +599,7 @@
         name: name,
         email: email,
         phone: phone,
-        source: "sellbetter-disc-test",
+        source: "howtoclose-disc-test",
         profile: r ? r.primary + r.secondary : "",
         primary: r ? r.primary : "",
         secondary: r ? r.secondary : "",
