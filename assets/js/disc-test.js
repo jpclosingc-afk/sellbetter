@@ -457,6 +457,7 @@
     current = 0;
     lastResult = null;
     advancing = false;
+    nsResetForm();
     resultsWrap.hidden = true;
     testCard.hidden = false;
     renderQuestion();
@@ -526,6 +527,106 @@
       renderQuestion();
     }
   });
+
+  /* Optional "Take the Next Step" form (results stay ungated either way).
+     Set LEAD_WEBHOOK_URL to POST leads to the CRM later. Leave blank to
+     validate locally and show the confirmation state. */
+  var LEAD_WEBHOOK_URL = "";
+
+  var nsForm = $("next-step-form");
+  function nsSetError(fieldId, msg) {
+    var input = $(fieldId);
+    var err = $(fieldId + "-error");
+    if (err) err.textContent = msg || "";
+    if (input) {
+      if (msg) input.setAttribute("aria-invalid", "true");
+      else input.removeAttribute("aria-invalid");
+    }
+  }
+  function nsValidEmail(v) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+  }
+  function nsValidPhone(v) {
+    var digits = v.replace(/\D/g, "");
+    return /^[+\d\s()-]+$/.test(v) && digits.length >= 8 && digits.length <= 15;
+  }
+  function nsResetForm() {
+    if (!nsForm) return;
+    nsForm.reset();
+    ["ns-name", "ns-email", "ns-phone"].forEach(function (id) { nsSetError(id, ""); });
+    var fe = $("ns-form-error");
+    if (fe) fe.textContent = "";
+    $("next-step-confirm").hidden = true;
+    $("next-step-form-wrap").hidden = false;
+  }
+  function nsShowConfirm(name) {
+    var r = lastResult;
+    var code = r ? r.primary + r.secondary : "";
+    $("ns-confirm-code").textContent = code;
+    $("ns-confirm-name").textContent = name ? ", " + name.split(/\s+/)[0] : "";
+    $("next-step-form-wrap").hidden = true;
+    var c = $("next-step-confirm");
+    c.hidden = false;
+    c.focus({ preventScroll: true });
+    c.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+  if (nsForm) {
+    ["ns-name", "ns-email", "ns-phone"].forEach(function (id) {
+      $(id).addEventListener("input", function () {
+        if ($(id).getAttribute("aria-invalid") === "true") nsSetError(id, "");
+      });
+    });
+    nsForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var name = $("ns-name").value.trim();
+      var email = $("ns-email").value.trim();
+      var phone = $("ns-phone").value.trim();
+      var ok = true;
+      var firstBad = null;
+      function bad(id, msg) { nsSetError(id, msg); ok = false; if (!firstBad) firstBad = $(id); }
+      if (name.length < 2) bad("ns-name", "Please enter your full name."); else nsSetError("ns-name", "");
+      if (!email) bad("ns-email", "Please enter your email address.");
+      else if (!nsValidEmail(email)) bad("ns-email", "Please enter a valid email address, like name@example.com.");
+      else nsSetError("ns-email", "");
+      if (!phone) bad("ns-phone", "Please enter your phone number.");
+      else if (!nsValidPhone(phone)) bad("ns-phone", "Please enter a valid phone number (at least 8 digits).");
+      else nsSetError("ns-phone", "");
+      $("ns-form-error").textContent = "";
+      if (!ok) { if (firstBad) firstBad.focus(); return; }
+
+      var r = lastResult;
+      var payload = {
+        name: name,
+        email: email,
+        phone: phone,
+        source: "sellbetter-disc-test",
+        profile: r ? r.primary + r.secondary : "",
+        primary: r ? r.primary : "",
+        secondary: r ? r.secondary : "",
+        scores: r ? r.counts : null,
+        percentages: r ? r.pcts : null
+      };
+
+      if (!LEAD_WEBHOOK_URL) {
+        nsShowConfirm(name);
+        return;
+      }
+      var btn = $("ns-submit");
+      btn.disabled = true;
+      fetch(LEAD_WEBHOOK_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      }).then(function (res) {
+        btn.disabled = false;
+        if (!res.ok) throw new Error("bad status");
+        nsShowConfirm(name);
+      }).catch(function () {
+        btn.disabled = false;
+        $("ns-form-error").textContent = "Sorry, your details couldn't be sent just now. Please try again, or book your 15-minute call directly.";
+      });
+    });
+  }
 
   // Start immediately on Question 1 — zero login wall
   renderQuestion();
