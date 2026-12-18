@@ -78,17 +78,17 @@
       low: {
         label: "0–3 TICKED · PRIORITY RESET NEEDED",
         title: "Your biggest Q1 2027 win is tightening structure, not chasing more leads.",
-        body: "Good conversations are likely slipping away between discovery, pricing, and follow-up. Recommended next step: Take the free 24-question DISC Sales Test and book a focused 15-minute 2027 diagnostic call."
+        body: "Good conversations are likely slipping away between discovery, pricing, and follow-up. Recommended next step: Take the free 24-question DISC Sales Test and book a free 15-minute call with a real person to work out your first fix."
       },
       mid: {
         label: "4–6 TICKED · SOLID BASE, CLEAR CONVERSION LEAKS",
         title: "Your fundamentals are working, but two or three friction points are capping your close rate.",
-        body: "You are doing a lot right already. Pinpointing your behavioural blind spots with the DISC Sales Test and tightening your objection and follow-up habits will lift conversions quickly in Q1 2027."
+        body: "You are doing a lot right already. Map your current sales patterns with the free DISC Sales Test, tighten your objection and follow-up habits, and get real human feedback on a free 15-minute call with a real person."
       },
       high: {
         label: "7–8 TICKED · HIGH-DISCIPLINE OPERATOR",
         title: "Your sales process is tight — your 2027 edge is sharper behavioural calibration.",
-        body: "With strong process discipline already in place, lifting average deal quality and adapting to tougher buyer styles will make the biggest difference. Book a 15-minute DISC breakdown to fine-tune your top-end closing edge."
+        body: "With strong process discipline already in place, lifting average deal quality and adapting to tougher buyer styles will make the biggest difference. Book a free 15-minute call with a real person to fine-tune your top-end closing edge."
       }
     };
 
